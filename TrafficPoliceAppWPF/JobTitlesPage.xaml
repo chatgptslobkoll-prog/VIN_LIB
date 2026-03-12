@@ -1,0 +1,11 @@
+﻿<Page x:Class="TrafficPoliceAppWPF.JobTitlesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="JobTitlesPage">
+
+    <Grid Margin="10">
+        <DataGrid x:Name="dgJobTitles" 
+                  AutoGenerateColumns="True" 
+                  IsReadOnly="True"/>
+    </Grid>
+</Page>

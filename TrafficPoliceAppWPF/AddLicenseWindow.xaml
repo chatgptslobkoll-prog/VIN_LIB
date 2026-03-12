@@ -1,0 +1,134 @@
+﻿<Window x:Class="TrafficPoliceAppWPF.AddLicenseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление водительского удостоверения"
+        Width="600" Height="700"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Новое водительское удостоверение" 
+                   FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Выбор водителя -->
+                <GroupBox Header="Водитель" Margin="0,0,0,15" Padding="10">
+                    <StackPanel>
+                        <RadioButton x:Name="rbExistingDriver" Content="Выбрать существующего водителя" 
+                                     IsChecked="True" Checked="rbDriver_Checked"/>
+                        <RadioButton x:Name="rbNewDriver" Content="Добавить нового водителя" 
+                                     Margin="0,5,0,10" Checked="rbDriver_Checked"/>
+
+                        <!-- Существующий водитель -->
+                        <StackPanel x:Name="panelExistingDriver" Margin="20,10,0,0">
+                            <TextBlock Text="Поиск:" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtDriverSearch" TextChanged="txtDriverSearch_TextChanged" 
+                                     Padding="5" Margin="0,0,0,10"/>
+                            <ListBox x:Name="lbDrivers" Height="100" DisplayMemberPath="FullName"
+                                     SelectionChanged="lbDrivers_SelectionChanged"/>
+                        </StackPanel>
+
+                        <!-- Новый водитель -->
+                        <StackPanel x:Name="panelNewDriver" Visibility="Collapsed" Margin="20,10,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Фамилия:" Margin="0,0,5,5"/>
+                                <TextBox x:Name="txtLastName" Grid.Row="0" Grid.Column="1" Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Имя:" Margin="0,0,5,5"/>
+                                <TextBox x:Name="txtFirstName" Grid.Row="1" Grid.Column="1" Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Отчество:" Margin="0,0,5,5"/>
+                                <TextBox x:Name="txtMiddleName" Grid.Row="2" Grid.Column="1" Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Паспорт:" Margin="0,0,5,5"/>
+                                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+                                    <TextBox x:Name="txtPassportSerial" Width="80" Margin="0,0,5,0"/>
+                                    <TextBox x:Name="txtPassportNumber" Width="80"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Данные ВУ -->
+                <GroupBox Header="Данные удостоверения" Margin="0,0,0,15" Padding="10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Серия:" Margin="0,0,10,5"/>
+                        <TextBox x:Name="txtLicenseSeries" Grid.Row="0" Grid.Column="1" Margin="0,0,0,5"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Номер:*" Margin="0,0,10,5"/>
+                        <TextBox x:Name="txtLicenseNumber" Grid.Row="1" Grid.Column="1" Margin="0,0,0,5"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата выдачи:*" Margin="0,0,10,5"/>
+                        <DatePicker x:Name="dpIssueDate" Grid.Row="2" Grid.Column="1" 
+                                    SelectedDate="{Binding IssueDate}" Margin="0,0,0,5"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Действителен до:*" Margin="0,0,10,5"/>
+                        <DatePicker x:Name="dpExpiryDate" Grid.Row="3" Grid.Column="1" 
+                                    SelectedDate="{Binding ExpiryDate}" Margin="0,0,0,5"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Кем выдан:" Margin="0,0,10,5"/>
+                        <TextBox x:Name="txtIssuedBy" Grid.Row="4" Grid.Column="1" Margin="0,0,0,5" Text="ГИБДД"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Категории:*" Margin="0,0,10,5"/>
+                        <ListBox x:Name="lbCategories" Grid.Row="5" Grid.Column="1" Height="100"
+                                 SelectionMode="Multiple">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Code}" 
+                                              IsChecked="{Binding IsSelected}"
+                                              Checked="CategoryCheckBox_Checked"
+                                              Unchecked="CategoryCheckBox_Checked"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Примечание:" Margin="0,0,10,5"/>
+                        <TextBox x:Name="txtDescription" Grid.Row="6" Grid.Column="1" 
+                                 Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+                    </Grid>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="btnSave" Content="Сохранить" Width="100" Height="30" 
+                    Click="btnSave_Click" Margin="0,0,10,0" IsDefault="True"/>
+            <Button x:Name="btnCancel" Content="Отмена" Width="100" Height="30" 
+                    Click="btnCancel_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

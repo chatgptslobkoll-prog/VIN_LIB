@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="REG_MARK_LIB/REG_MARK_LIB.csproj" Id="fe262d25-5198-4219-b09d-d2eeffd4d8fc" />
+  <Project Path="TrafficPoliceAppWPF/TrafficPoliceAppWPF.csproj" Id="b202f243-00a9-48c1-b8f8-84fb8604d276" />
+  <Project Path="VIN_LIB/VIN_LIB.csproj" Id="99d0caff-f577-49b8-9216-0eb905fadd81" />
+</Solution>
